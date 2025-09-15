@@ -1,12 +1,14 @@
 const myLibrary = [];
 const display = document.querySelector('.display-books');
 
-function Book(title, author, pages, isRead) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.isRead = isRead;
+class Book{
+    constructor(title, author, pages, isRead) {
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.isRead = isRead;
+    }
 }
 
 function addBookToLibrary(title, author, pages, isRead) {
@@ -87,6 +89,16 @@ function submitForm() {
     submitBtn.addEventListener('click', (e) => {
 
         e.preventDefault();
+        if (author.value.trim() === "") {
+    author.setCustomValidity("Ay foo, fill in the author field");
+  } else {
+    author.setCustomValidity("");
+  }
+        
+        if(!author.checkValidity()) {
+            author.reportValidity();
+            return;
+        }
 
         const isRead = read.checked;
         myLibrary.push(new Book(title.value, author.value, pages.value, isRead));
